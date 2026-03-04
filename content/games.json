@@ -1,0 +1,10 @@
+[
+  {
+    "slug": "block_breaker",
+    "title": "Block Breaker",
+    "tech": "HTML • CSS • Vanilla JS • PWA",
+    "excerpt": "A Tetris-inspired block puzzle game. Drag pieces onto an 8×8 grid, clear rows and columns, and chase high scores with combo multipliers and obstacle blocks.",
+    "github": "https://github.com/ishana23g/block_breaker",
+    "url": "https://ishana23g.github.io/block_breaker/"
+  }
+]
