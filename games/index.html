@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games — Ishana Garuda</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <main class="container">
+        <nav class="main-nav">
+            <a href="../">home</a>
+            <a href="../projects/">projects</a>
+            <a href="../ideas/">ideas</a>
+            <a href="../resume/">resume</a>
+            <a href="./" class="active">games</a>
+        </nav>
+
+        <header>
+            <h1>Games</h1>
+            <p class="subtitle">Browser games I've built — click to play</p>
+        </header>
+
+        <section>
+            <div id="games-grid" class="projects-grid">
+                <p class="loading">Loading games...</p>
+            </div>
+        </section>
+
+        <footer>
+            <div class="links">
+                <a href="mailto:ishana.rama@gmail.com">email</a>
+                <a href="https://github.com/ishana23g">github</a>
+                <a href="https://linkedin.com/in/ishana-garuda">linkedin</a>
+            </div>
+            <p class="copyright">© 2025 Ishana Garuda</p>
+        </footer>
+    </main>
+
+    <script>
+    (async function() {
+        const container = document.getElementById('games-grid');
+
+        try {
+            const res = await fetch('../content/games.json');
+            if (!res.ok) throw new Error('Failed to load games');
+            const games = await res.json();
+
+            if (!games.length) {
+                container.innerHTML = '<p>No games yet.</p>';
+                return;
+            }
+
+            container.innerHTML = games.map(game => `
+                <a href="./${game.slug}/" class="project-card-link">
+                    <div class="project-card game-card">
+                        <div class="game-play-badge">▶ Play</div>
+                        <h3>${game.title}</h3>
+                        <p class="tech">${game.tech}</p>
+                        <p>${game.excerpt}</p>
+                    </div>
+                </a>
+            `).join('');
+
+        } catch (err) {
+            container.innerHTML = '<p>Unable to load games.</p>';
+            console.error(err);
+        }
+    })();
+    </script>
+</body>
+</html>
